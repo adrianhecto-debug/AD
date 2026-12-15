@@ -1,0 +1,12 @@
+<section class="portfolio-section">
+  <h2>My Portfolio</h2>
+  <div class="grid">
+    @for (item of portfolioList; track item.title) {
+      <div class="card">
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+        <span class="badge">{{ item.tech }}</span>
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,39 @@
+.skills-section {
+  padding: 2rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.progress {
+  background: #eee;
+  border-radius: 4px;
+  height: 8px;
+  width: 100%;
+  margin: 0.5rem 0;
+  overflow: hidden;
+}
+
+.bar {
+  background: #1976d2;
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.badge {
+  background: #1976d2;
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
