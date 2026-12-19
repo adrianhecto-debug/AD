@@ -8,13 +8,13 @@ import { Component } from '@angular/core';
 })
 export class Skills {
   skills = [
-    { name: 'Angular', level: 90 },
-    { name: 'TypeScript', level: 85 },
-    { name: 'HTML/CSS', level: 80 },
-    { name: 'JavaScript', level: 85 },
-    { name: 'Node.js', level: 75 },
-    { name: 'Laravel', level: 70 },
-    { name: 'PHP / MySQL', level: 75 },
-    { name: 'Git', level: 80 },
+    { name: 'Angular', level: 20 },
+    { name: 'TypeScript', level: 25 },
+    { name: 'HTML/CSS', level: 20 },
+    { name: 'JavaScript', level: 25 },
+    { name: 'Node.js', level: 25 },
+    { name: 'Laravel', level: 20 },
+    { name: 'PHP / MySQL', level: 35 },
+    { name: 'Git', level: 10 },
   ];
 }

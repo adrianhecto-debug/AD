@@ -1,6 +1,210 @@
-<app-header [title]="title()"></app-header>
-<app-about-me></app-about-me>
-<app-projects></app-projects>
-<app-skills></app-skills>
-<app-contact></app-contact>
-<app-portfolio></app-portfolio>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="Daybreak home">
+      <span class="brand-mark">d</span>
+      <span>daybreak<span class="brand-period">.</span></span>
+    </a>
+
+    <div class="store-switcher">
+      <span class="store-avatar">D</span>
+      <span class="store-details"><strong>Daybreak Coffee</strong><small>Downtown store</small></span>
+      <span class="switcher-chevron">⌄</span>
+    </div>
+
+    <span class="nav-label">WORKSPACE</span>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-item selected" href="#register" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"></rect><path d="M8 7h8M8 11h2m4 0h2m-8 4h2m4 0h2m-8 3h8"></path></svg>
+        <span>Register</span><span class="nav-shortcut">⌘ 1</span>
+      </a>
+      <a class="nav-item" href="#orders" (click)="$event.preventDefault()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8m-8 4h5"></path></svg>
+        <span>Orders</span>
+      </a>
+      <a class="nav-item" href="#products" (click)="$event.preventDefault()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-1 13H5L4 7Zm4 0a4 4 0 0 1 8 0M9 11v.01M15 11v.01"></path></svg>
+        <span>Products</span>
+      </a>
+      <a class="nav-item" href="#customers" (click)="$event.preventDefault()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20m6-9a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm6-7.5a4 4 0 0 1 0 7.5m2 3h.5a3.5 3.5 0 0 1 3.5 3.5V20"></path></svg>
+        <span>Customers</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="shift-card">
+        <span class="shift-indicator"></span>
+        <div><strong>Morning shift</strong><small>Started at 8:02 AM</small></div>
+        <span class="shift-menu">···</span>
+      </div>
+      <button class="profile-button" type="button">
+        <span class="profile-avatar">AK</span>
+        <span class="profile-details"><strong>Adrian Kim</strong><small>Store manager</small></span>
+        <span class="profile-menu">⌄</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-area" id="register">
+    <header class="topbar">
+      <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-slash">/</span><strong>Register</strong></div>
+      <div class="topbar-actions">
+        <span class="open-status"><span></span> Store open</span>
+        <button class="icon-button help-button" type="button" aria-label="Help">?</button>
+        <span class="topbar-divider"></span>
+        <span class="today-label">Morning shift · 8:02 AM</span>
+      </div>
+    </header>
+
+    <div class="workspace-content">
+      <section class="catalog-panel" aria-label="Product catalog">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">YOUR REGISTER IS READY <span class="sun-icon">✳</span></p>
+            <h1>Good morning, Adrian Kim <span class="wave">✦</span></h1>
+            <p class="welcome-subtitle">Ready for a great day? Let's get things brewing.</p>
+          </div>
+          <button class="shortcut-button" type="button"><span>⌘</span> Quick keys <kbd>?</kbd></button>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="section-heading">
+            <div><h2>Menu</h2><span class="product-count">{{ filteredProducts().length }} items</span></div>
+          </div>
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4 4"></path></svg>
+            <input
+              type="search"
+              placeholder="Search menu..."
+              aria-label="Search menu"
+              [value]="searchQuery()"
+              (input)="searchQuery.set($any($event.target).value)"
+            />
+            <kbd>⌘ K</kbd>
+          </label>
+        </div>
+
+        <div class="category-list" role="group" aria-label="Filter by category">
+          @for (category of categories; track category) {
+            <button
+              class="category-chip"
+              [class.category-active]="selectedCategory() === category"
+              type="button"
+              (click)="selectedCategory.set(category)"
+            >{{ category }}</button>
+          }
+        </div>
+
+        <div class="product-grid">
+          @for (product of filteredProducts(); track product.id) {
+            <button class="product-card" type="button" (click)="addToCart(product)" [attr.aria-label]="'Add ' + product.name + ' to order'">
+              <span class="product-art" [class]="'product-art ' + product.color">
+                <span class="product-emoji" aria-hidden="true">{{ product.icon }}</span>
+                @if (product.tag) { <span class="product-tag" [class.tag-new]="product.tag === 'New'">{{ product.tag }}</span> }
+                <span class="add-product" aria-hidden="true">+</span>
+              </span>
+              <span class="product-info">
+                <span class="product-name">{{ product.name }}</span>
+                <span class="product-meta">{{ product.category }}<strong>{{ product.price | currency }}</strong></span>
+              </span>
+            </button>
+          } @empty {
+            <div class="no-results">
+              <span>⌕</span>
+              <strong>No items found</strong>
+              <small>Try a different search or category.</small>
+            </div>
+          }
+        </div>
+
+        <div class="catalog-footer">
+          <span><span class="sync-dot"></span> Menu synced just now</span>
+          <button type="button">Manage menu <span>↗</span></button>
+        </div>
+      </section>
+
+      <aside class="order-panel" aria-label="Current order">
+        <div class="order-header">
+          <div><h2>Current order</h2><span class="order-number">Walk-in <span>·</span> New sale</span></div>
+          <button class="more-button" type="button" aria-label="More order options">···</button>
+        </div>
+
+        <div class="order-customer">
+          <span class="customer-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20v-1.5a7 7 0 0 1 14 0V20z"></path></svg>
+          </span>
+          <span><strong>Walk-in customer</strong><small>Tap to add a customer</small></span>
+          <span class="customer-arrow">›</span>
+        </div>
+
+        <div class="cart-heading">
+          <span>Order items <span class="cart-count">{{ itemCount() }}</span></span>
+          @if (cart().length > 0) {
+            <button class="clear-button" type="button" (click)="cart.set([])">Clear all</button>
+          }
+        </div>
+
+        <div class="cart-items">
+          @for (item of cart(); track item.product.id) {
+            <div class="cart-item">
+              <span class="cart-item-art" [class]="'cart-item-art ' + item.product.color">{{ item.product.icon }}</span>
+              <div class="cart-item-details">
+                <strong>{{ item.product.name }}</strong>
+                <small>{{ item.product.price | currency }} each</small>
+                <div class="quantity-control">
+                  <button type="button" (click)="changeQuantity(item.product.id, -1)" [attr.aria-label]="'Decrease ' + item.product.name + ' quantity'">−</button>
+                  <span>{{ item.quantity }}</span>
+                  <button type="button" (click)="changeQuantity(item.product.id, 1)" [attr.aria-label]="'Increase ' + item.product.name + ' quantity'">+</button>
+                </div>
+              </div>
+              <strong class="item-total">{{ item.product.price * item.quantity | currency }}</strong>
+            </div>
+          } @empty {
+            <div class="empty-cart">
+              <span class="empty-cart-icon">＋</span>
+              <strong>Your order is empty</strong>
+              <span>Add an item from the menu to get started.</span>
+            </div>
+          }
+        </div>
+
+        <div class="order-bottom">
+          <div class="order-summary">
+            <div><span>Subtotal</span><span>{{ subtotal() | currency }}</span></div>
+            <div><span>Tax <small>(8%)</small></span><span>{{ tax() | currency }}</span></div>
+            <div class="total-row"><strong>Total</strong><strong>{{ total() | currency }}</strong></div>
+          </div>
+          <div class="payment-label">PAYMENT METHOD</div>
+          <div class="payment-methods">
+            <button type="button" [class.payment-selected]="paymentMethod() === 'Card'" (click)="paymentMethod.set('Card')">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M3 10h18m-14 5h3"></path></svg>
+              Card
+            </button>
+            <button type="button" [class.payment-selected]="paymentMethod() === 'Cash'" (click)="paymentMethod.set('Cash')">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><circle cx="12" cy="12" r="3"></circle><path d="M7 9h.01M17 15h.01"></path></svg>
+              Cash
+            </button>
+          </div>
+          <button class="checkout-button" type="button" [disabled]="cart().length === 0" (click)="completeCheckout()">
+            <span>Charge {{ total() | currency }}</span><span class="checkout-arrow">→</span>
+          </button>
+          <p class="secure-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg> Secure, encrypted payment</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+
+@if (checkoutComplete()) {
+  <div class="modal-backdrop" role="presentation">
+    <section class="receipt-modal" role="dialog" aria-modal="true" aria-labelledby="receipt-title">
+      <button class="modal-close" type="button" aria-label="Close receipt" (click)="checkoutComplete.set(false)">×</button>
+      <span class="receipt-check">✓</span>
+      <p class="eyebrow">PAYMENT COMPLETE</p>
+      <h2 id="receipt-title">You're all set!</h2>
+      <p class="receipt-copy">Payment of <strong>{{ paidTotal() | currency }}</strong> via {{ paymentMethod() }} was successful.</p>
+      <div class="receipt-number"><span>Order number</span><strong>{{ orderNumber() }}</strong></div>
+      <button class="checkout-button" type="button" (click)="checkoutComplete.set(false)">Start new order <span class="checkout-arrow">→</span></button>
+    </section>
+  </div>
+}
